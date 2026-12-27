@@ -1,0 +1,250 @@
+{
+  "_comment": "口播剪辑单模板（v1.2，复制到 <本期目录>/_work/edit_spec.json 后改）。核心口径：不锁时长，锁语速；**动手剪辑前先向用户确认剪辑路径**（A 剪映 MCP / B 程序化渲染 / C 其他工具），选定后写入 meta.editing_path；BGM/音效只用真实现成素材库（项目/zzll/素材库/声音）；B-roll 必须包含真实软件界面录屏/截屏（zzll-screen-rec）。时间戳用冻结后的真实成片时间。",
+  "meta": {
+    "project": "<项目名，如 12月24日口播-AI复盘>",
+    "source": "<日期>/talk_xxx.mp4",
+    "final": "<日期>/成片/<成片名>.mp4",
+    "duration_note": "时长不设限：由 定稿字数 ÷ 语速 决定，只报告不设门槛",
+    "speaking_rate_target": 5.0,
+    "speed_note": "不做全局 1.05× 这类统一加速；要提速→删字或按段变速",
+    "created": "YYYY-MM-DD",
+    "editing_path": "<用户确认：jianying | programmatic | other:xxx>"
+  },
+  "script_keep": [
+    {
+      "seg": "① 钩子",
+      "start": 0.0,
+      "end": 26.5,
+      "text": "……（定稿原文）"
+    },
+    {
+      "seg": "② 故事",
+      "start": 26.5,
+      "end": 67.0,
+      "text": "……"
+    },
+    {
+      "seg": "③ 观点",
+      "start": 67.0,
+      "end": 86.0,
+      "text": "……"
+    },
+    {
+      "seg": "④ 真诚人设",
+      "start": 86.0,
+      "end": 122.0,
+      "text": "……"
+    },
+    {
+      "seg": "⑤ 分享",
+      "start": 122.0,
+      "end": 144.0,
+      "text": "……"
+    },
+    {
+      "seg": "⑥ 定位",
+      "start": 144.0,
+      "end": 162.0,
+      "text": "……"
+    },
+    {
+      "seg": "⑦ 收尾",
+      "start": 162.0,
+      "end": 171.8,
+      "text": "……"
+    }
+  ],
+  "subtitle_replace": {
+    "_comment": "字幕和谐表（只改字幕不改语音；语音消音/剪掉写在 voice_mute）",
+    "白宫": "海外科技圈",
+    "赚钱": "赚米",
+    "失业": "待业",
+    "项目": "方向",
+    "与神对话": "和AI对话",
+    "国模颓势": "国产大模型",
+    "震惊硅谷": "震惊瘫坐"
+  },
+  "subtitle_required": [
+    "震惊瘫坐"
+  ],
+  "voice_mute": [
+    {
+      "time": 40.0,
+      "word": "失业",
+      "action": "剪掉 或 0.2s 静音，接成通顺句子"
+    }
+  ],
+  "materials": {
+    "_comment": "素材表（剪映字段）：每行 t 必须落在某句字幕的 start~end 内；避让区：人脸 y 30–55%，字幕 y 72–88%。type 用剪映类型词；content 写剪映素材库能搜到的描述；anim 写入场/出场动画；vol 音效 14–18、BGM 13；source = 剪映素材库 / 剪映原生 / 自有素材(attachments) / 生成。",
+    "stickers": [
+      {
+        "t": 0.1,
+        "type": "贴纸",
+        "content": "惊讶表情",
+        "pos": "右上",
+        "dur": 1.4,
+        "anim": "入场弹入 0.3s",
+        "source": "剪映素材库",
+        "note": "「震惊瘫坐啊朋友们」"
+      },
+      {
+        "t": 2.5,
+        "type": "花字",
+        "content": "震惊瘫坐 大字（橙色描边、可加抖动）",
+        "pos": "顶部",
+        "dur": 2.9,
+        "anim": "入场弹入 0.3s",
+        "source": "剪映素材库",
+        "note": "关键词强调"
+      }
+    ],
+    "sounds": [
+      {
+        "t": 0.03,
+        "type": "音效",
+        "content": "震惊/重音 咚",
+        "vol": 14,
+        "source": "剪映素材库",
+        "note": "「震惊瘫坐啊朋友们」"
+      }
+    ],
+    "broll": [
+      {
+        "t": 5.8,
+        "type": "小窗视频",
+        "content": "新闻滚动 2 秒",
+        "dur": 2.0,
+        "pos": "右上 22% 宽",
+        "source": "自有素材(attachments)",
+        "note": "对应字幕"
+      }
+    ],
+    "effects": [
+      {
+        "t": 105.4,
+        "type": "特效",
+        "content": "速度线",
+        "dur": 1.2,
+        "source": "剪映素材库",
+        "note": "对应句"
+      }
+    ],
+    "bgm": {
+      "type": "BGM",
+      "content": "Ishtar 钢琴曲",
+      "vol": 13,
+      "fade_in_ms": 1500,
+      "fade_out_ms": 3000,
+      "source": "剪映素材库"
+    },
+    "transitions": [
+      {
+        "t": 26.9,
+        "type": "转场",
+        "content": "硬切（默认）",
+        "note": "段与段之间用硬切，不用叠化/旋转/翻页"
+      }
+    ],
+    "keyframes": [
+      {
+        "t": 30.66,
+        "dur": 4.1,
+        "type": "关键帧",
+        "content": "特写：主轨段 keyframe 缩放 1.0→1.13",
+        "note": "「小龙虾就是我们今天要聊的」"
+      }
+    ],
+    "titles": [
+      {
+        "t": 0.0,
+        "dur": 196.0,
+        "type": "文字模板/花字",
+        "content": "顶部两行常驻标题：细说 Agent（黄）/ 三个问题，一次讲透（白+红）",
+        "pos": "顶部",
+        "source": "剪映素材库"
+      },
+      {
+        "t": 0.0,
+        "dur": 196.0,
+        "type": "文字模板",
+        "content": "身份条「周周来了2046」+「个人观点，仅供参考」小字",
+        "pos": "左上/底部",
+        "source": "剪映素材库"
+      }
+    ]
+  },
+  "rules": {
+    "no_cover_face": "任何贴图/小窗不得遮挡人脸（中心 y 30–55%）与字幕（y 72–88%）",
+    "max_gap_no_change_sec": 12,
+    "sound_gap": "同刻不叠两个音效",
+    "pause_gap_sec": 0.25,
+    "per_line_chars_max": 14,
+    "loudness_spec": {
+      "target_lufs": -16,
+      "true_peak": -1,
+      "mode": "整片统一增益 / loudnorm，禁止逐段归一化"
+    }
+  },
+  "gate": {
+    "_comment": "pre_export_gate.py 的阈值（v2.1：时长不锁，语速为纲）",
+    "speaking_rate": {
+      "target": 5.0,
+      "global_pass": [
+        4.4,
+        5.6
+      ],
+      "global_warn": [
+        4.0,
+        6.0
+      ],
+      "win_pass": [
+        3.8,
+        6.0
+      ],
+      "win_fail": [
+        3.2,
+        6.5
+      ],
+      "run_max_pass": 6.5,
+      "run_max_warn": 7.0,
+      "gap_warn": 0.5,
+      "gap_fail": 1.0,
+      "line_pass": 14,
+      "line_warn": 16
+    },
+    "banned_words": [
+      "白宫",
+      "失业",
+      "赚钱",
+      "与神对话",
+      "震惊硅谷"
+    ],
+    "required_words": [
+      "震惊瘫坐"
+    ],
+    "min_subtitles": 60,
+    "sticker_range": [
+      6,
+      30
+    ],
+    "sound_range": [
+      6,
+      30
+    ],
+    "broll_range": [
+      0,
+      12
+    ],
+    "effect_range": [
+      0,
+      12
+    ],
+    "max_change_gap_sec": 12.0,
+    "lufs_target": -16.0,
+    "lufs_tol": 1.5,
+    "true_peak_max": -1.0,
+    "max_clipped_samples": 0,
+    "seg_spread_min_db": 4.0,
+    "jump_ratio_max": 0.2
+  }
+}
