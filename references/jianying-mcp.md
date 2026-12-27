@@ -73,7 +73,7 @@ python3 scripts/poll_task.py <taskId> editor 1800 --workdir <日期>/_work
 2. **`start` 字段缺省**：主轨段没有 start，必须累加。
 3. **`studio_turn_failed`**：任务中途失败后，用 `submit_task` 在原会话续做（新 requestId + 最新 contextVersion），不要重新 create。
 4. **素材是随机投的根源**：自然语言说「加点贴纸音效」= agent 随机挑；必须给逐条时间+类型+位置表。
-5. **封面 overlay 整片重编码**：`overlay=enable='lt(t,0.1)'` 会把 507MB 压到 179MB；改用 `cover_prepend.py`（只编码 6 帧 + copy）。
+5. **封面 overlay 整片重编码**：`overlay=enable='lt(t,0.1)'` 会把 507MB 压到 179MB；旧流程改用 `cover_prepend.py`（只编码 6 帧 + copy）。**2026-12-28 起不再在片头拼封面**，成片直接导出正片，封面按平台尺寸单独生成上传。
 6. **要读回 XML 核对**：`export_video` 完成后 XML 才是事实；`pre_export_gate.py --xml` 直接吃它。
 
 ## 6. 20261224 实测时间线参数（参考）

@@ -1,9 +1,9 @@
 ---
 name: zzll-talk-jianji
-description: 口播视频剪辑工作流（v1.3）：拿到口播原片和文案后，**先在动手剪辑前问用户确认剪辑工具/技术路径（剪映 MCP / 程序化渲染 / 其他可用工具）**，再按 转写定稿 → EDL 粗剪 → 冻结时间轴 → 剪辑单 → 执行 → 语速/导前门禁 → 响度/封面后处理 → 验收 的顺序交付成片。采用统一 UI 设计系统（苹果/iOS 风 v5.5）：五平台安全区、iOS Large Title + Sheet + A-roll PiP、常驻 Sheet/无闪黑过渡、5 种 Apple 系统音按层绑定、封面居中无账号名/无免责；长停顿气口剪除并 warp 全部时间轴。BGM/音效只用真实现成素材（夸克网盘 项目/zzll/素材库/声音），B-roll 必须含真实软件界面录屏/截屏（zzll-screen-rec）。当用户说「剪这期口播」「剪一下 talk」「口播剪辑」「按流程剪视频」，或在 zzll 项目里给了新口播素材要出成片时使用。
+description: 口播视频剪辑工作流（v1.4）：拿到口播原片和文案后，**先在动手剪辑前问用户确认剪辑工具/技术路径（剪映 MCP / 程序化渲染 / 其他可用工具）**，再按 转写定稿 → EDL 粗剪 → 冻结时间轴 → 剪辑单 → 执行 → 语速/导前门禁 → 响度 mastering → 多尺寸封面 → 验收 的顺序交付成片。**成片开头不再拼接封面**；按平台生成 3:4（1080×1440）/4:3（1440×1080）/16:9（1920×1080）封面图，多平台上传时按平台选择对应尺寸。采用统一 UI 设计系统（苹果/iOS 风 v5.5）：五平台安全区、iOS Large Title + Sheet + A-roll PiP、常驻 Sheet/无闪黑过渡、5 种 Apple 系统音按层绑定、封面居中无账号名/无免责；长停顿气口剪除并 warp 全部时间轴。BGM/音效只用真实现成素材（夸克网盘 项目/zzll/素材库/声音），B-roll 必须含真实软件界面录屏/截屏（zzll-screen-rec）。当用户说「剪这期口播」「剪一下 talk」「口播剪辑」「按流程剪视频」，或在 zzll 项目里给了新口播素材要出成片时使用。
 ---
 
-# zzll-talk-jianji · 口播剪辑工作流 v1.3
+# zzll-talk-jianji · 口播剪辑工作流 v1.4
 
 口播成片的固定流水线。**核心口径：不锁时长，锁语速；风格按前端 UI 设计系统分层（苹果/iOS 风已定稿）；门禁量成片不量计划。** 时长是「定稿字数 ÷ 语速」的结果，锁死时长会逼着删内容或硬加速。
 
@@ -20,7 +20,7 @@ description: 口播视频剪辑工作流（v1.3）：拿到口播原片和文案
 4. **时间点来自冻结后的真实时间轴**，不靠估；硬指标由脚本判，不靠眼。
 5. **声音只用真实现成素材**（2026-12-26 用户反馈 + 12-27 定稿）：BGM / 音效优先新库 `~/项目/zzll/素材库/声音/BGM与音效/Mixkit_口播/`（Mixkit 免费可商用；31 BGM + 75 SFX，选曲先查 `BGM_有效时长.md`），旧 MG SFX 授权存疑不再使用；**禁止 numpy/合成器现造音效**。音效分两档：**普通简约成片**默认不加或只留 2–3 个极轻转场；**苹果/iOS 分层 UI 成片**按层/子层绑定 5 种 Apple 系统音（Chapter `Blow` / Focus `Tink` / 行滑动与对话卡 `Pop` / 强调卡与 push `Glass` / 信息卡 `Bottle`；v5.5 共 31 事件，峰值 0.10–0.22，样本峰值对齐，同子层一致）。**BGM 必须全程可听**（曲目覆盖全长无尾部静音，比人声低 8–10dB / v5.5 实测 −13.5dB、气口落差 ≥8dB，ducking −3dB）；目录、选材与最终映射见 `references/sound-library.md` 与 `wiki/研究/口播剪辑/05_音效与BGM学习.md`。
 6. **B-roll 必须有真实软件界面**（2026-12-26 用户反馈）：涉及工具/平台/操作步骤时，优先放**真实软件界面的录屏/截屏**（用 `zzll-screen-rec` 自动录制/截屏并脱敏），logo 卡/文字卡只做补充；不能整片只有口播 + 字幕 + logo 卡。真实 UI 截图只保留窗口/App 标题，**画面里不写「真实界面/真实图片」**。
-7. **统一 UI 风格系统（2026-12-27 定稿：苹果/iOS 风 v5.5）**：画面元素按前端设计系统分层（L0 iOS Large Title + 字幕、L1 Chapter、L2 Focus Sheet + A-roll PiP、L3 自适应 Bento 卡、L4 数据砖），**同层同字体/同动画/同音效，异层不同**；竖屏用 iPhone/iOS 系统风（不是 macOS 窗口）。最终硬规格见 `references/ui-style-system.md`，参考实现 `细说ai剪辑/_work_apple/`，成片 `成片/12月26日口播-细说AI剪辑-苹果风-v5.mp4`。必须遵守：**五平台统一安全区 x∈[60,900] / y∈[160,1520]**；**不要账号名「周周来了2046」、不要「个人观点，仅供参考」、不要 emoji 贴纸、不要闪白/震动、不要「第 0x 部分」小字、不要在画面写「真实界面」**；所有承载文字的底不透明；**状态切换不闪黑**（常驻 Sheet + 选中行滑动 / 整页 push）；B-roll 可与 A-roll 大小互换（B-roll 全屏 + A-roll PiP 280×360@(620,1040)、完整脸裁剪）；Bento 按内容自适应高度；**封面内容整体居中、顶部留安全区（3:4≈280px / 9:16≈400px；Apple 居中版文字顶约 273/407）、无账号名无免责**；御三家卡仅保留标题 + 放大的 GPT/Claude/Gemini 图标（无小字）。
+7. **统一 UI 风格系统（2026-12-27 定稿：苹果/iOS 风 v5.5）**：画面元素按前端设计系统分层（L0 iOS Large Title + 字幕、L1 Chapter、L2 Focus Sheet + A-roll PiP、L3 自适应 Bento 卡、L4 数据砖），**同层同字体/同动画/同音效，异层不同**；竖屏用 iPhone/iOS 系统风（不是 macOS 窗口）。最终硬规格见 `references/ui-style-system.md`，参考实现 `细说ai剪辑/_work_apple/`，成片 `成片/12月26日口播-细说AI剪辑-苹果风-v5.mp4`。必须遵守：**五平台统一安全区 x∈[60,900] / y∈[160,1520]**；**不要账号名「周周来了2046」、不要「个人观点，仅供参考」、不要 emoji 贴纸、不要闪白/震动、不要「第 0x 部分」小字、不要在画面写「真实界面」**；所有承载文字的底不透明；**状态切换不闪黑**（常驻 Sheet + 选中行滑动 / 整页 push）；B-roll 可与 A-roll 大小互换（B-roll 全屏 + A-roll PiP 280×360@(620,1040)、完整脸裁剪）；Bento 按内容自适应高度；**成片开头不拼封面（0s 就是正片）；封面按平台生成多尺寸（3:4 1080×1440 / 4:3 1440×1080 / 16:9 1920×1080），整体居中、顶部留安全区、无账号名无免责；上传时按平台选择对应尺寸**；御三家卡仅保留标题 + 放大的 GPT/Claude/Gemini 图标（无小字）。
 8. **标准有实测依据，门禁量成片**（2026-12-27 两轮学习迭代 + 苹果风 v5.5 复盘）：剪辑标准见 `wiki/研究/口播剪辑/08_学习成果.md`，验收记录见 `09_验收质疑与迭代记录.md`；要点与踩坑见 `references/talk-edit-standards.md`、`references/retro-20261227-apple-ios.md`。素材包 `~/项目/zzll/素材库/剪辑素材包/`（手法库、模板生成器、字幕预设、检查表、样片门禁 `check_pilot.py`）。硬规则：卡片不重叠且在句子边界交接；苹果/iOS 风下字幕统一 (480,1472)、62px、行宽 ≤840；字幕时机对语音起点实测（≤0.15s）；`_work/subs.json` 是输出时间，不要再减偏移；**剪后必须量成片**。
 
 **路径约定（每期开工先建目录，后续命令统一用这三个变量）**：
@@ -150,25 +150,26 @@ python3 $S/pre_export_gate.py <导出文件.mp4> --xml <applied_draft.xml> --spe
 - FAIL → 改剪辑表/spec 再跑；**`--spec` 文件不存在时脚本直接报错退出（不会静默用默认值）**；`--xml` 缺失 → 脚本给 FAIL（确实只想查音频就显式加 `--audio-only`）。
 - **路径 B 苹果/iOS 风**用 `$W_apple/gate_apple.py`（模板：`细说ai剪辑/_work_apple/gate_apple.py`）：除 A–E 外还查「段首残留」、音效 8 个子层一致性与峰值对齐、贴图禁忌文字（账号名/真实界面/个人观点等）、画面变化间隔 ≤12s；把成片路径传给脚本即可（默认在自身目录找 plan/timeline/subs）。v5.5 基线：0 FAIL / 1 WARN（包络跳变 24.7%）、−16.5 LUFS / TP −2.3 / 0 削波、语速 4.73 字/秒、气口落差 8.7dB。
 - 只在导出后跑也可以（导出 → 门禁 → 不合格不发布，回退上版）。
-- **实跑顺序建议**：export → gate（全查，FAIL 改）→ audio_master → gate → cover_prepend → gate（此时 `$W/master_v1.mp4` 是中间件）→ 抽帧人检 → 复制到 `$D/成片/`。
+- **实跑顺序建议**：export → gate（全查，FAIL 改）→ audio_master → gate → 抽帧人检 → 制作多尺寸封面 → 复制正片到 `$D/成片/`（**不再执行 cover_prepend**）。
 
 ## 8. 导出 + 后处理（视频流不重编码）
 
 1. 路径 A：`export_video` 导出**无封面版**（`confirmed:true`、`directory`、`resolution:"original"`、`format:"MP4"`）。路径 B：`render_video.py` 直接输出无封面正片（见 `references/non-jianying-path.md`）。
 2. 响度 mastering：`python3 $S/audio_master.py <导出的无封面mp4> $W/master_v1.mp4 --target -16 --tp -1.0` → 复跑门禁 E 家族。
    - 原理：loudnorm 两遍（测量 → 动态归一化），`-c:v copy`，AAC 会让真峰值回升 0.5–1.5dB，脚本自动逐档收 TP；纯 gain+limiter 到不了 −16，别用。
-3. 封面拼接：`python3 $S/cover_prepend.py --base $W/master_v1.mp4 --cover $D/封面/cover_1080x1920.png --out $D/成片/<成片名>.mp4` → 复跑门禁。
-   - **封面在 §4 剪辑表阶段就该做好**（`$D/封面/cover_1080x1920.png`，1080×1920；另存 3:4 版给平台竖封面）。
-   - **封面安全区 + 居中（2026-12-27 定稿，见 `references/cover-safe-area.md`）**：顶部必须留白——3:4（1080×1440）顶部约 280px、9:16（1080×1920）顶部约 400px 不放标题/账号/关键信息（Apple 居中版 eyebrow 中心 286/420，文字顶约 273/407）；左右 ≥70px、底部 ≥70–80px；**内容整体居中**（3:4 文字块视觉中心 720：大标题 y=360 104px / 副标题 y=462 62px / chips y=1038 高56 / 胶囊 y=1132 高70 / 人物 fg_h=1020 top=420；9:16 eyebrow 420 / 标题 520 114px / 副标题 636 70px / chips 1404 / pill 1500 / 人物 fg_h=1230 top=690）；平台遮挡更严时整组下移并复查底部留白。**封面不出现账号名、不出现「个人观点，仅供参考」、不出现「真实界面」**。Apple/iOS 风复用 `细说ai剪辑/_work_apple/make_cover_apple.py`（生成 `封面/cover_apple_1080x1440.png/.jpg`、`cover_apple_1080x1920.png`）；旧安全区模板见 `cover_safe.py`（已同步去账号名/免责）。
+3. **多尺寸封面（2026-12-28 新规：不拼片头，按平台尺寸分别生成）**：成片直接输出 `master_v1.mp4` 作为最终正片（第 0 秒就是正片，不再 `cover_prepend`、不再编码 0.1s 封面、不再给成片时间 +0.1s）。在 `$D/封面/` 生成一套独立排版的封面：
+   - **`cover_1080x1440.png`（3:4）**：抖音竖封面、视频号、快手、小红书
+   - **`cover_1440x1080.png`（4:3）**：抖音横封面、B站首页推荐封面
+   - **`cover_1920x1080.png`（16:9）**：B站个人空间封面
+   - 各尺寸必须按各自画布重新排版（标题/人物/胶囊位置适配，不能把 3:4 直接裁切）；统一风格、无账号名、无「个人观点，仅供参考」、无「真实界面」、不透明底；安全区与居中规范见 `references/cover-safe-area.md`。
+   - 参考实现：`细说ai剪辑/_work_apple/make_cover_apple.py`（v1.4 已扩成一次输出 `cover_1080x1440` / `cover_1440x1080` / `cover_1920x1080`，横版为独立排版）。`cover_prepend.py` 仅作旧流程兼容，默认不再使用；除非用户明确要求片头封面。
    - **代码生成贴图必须不透明（2026-12-27 用户反馈「透明背景导致看不清字」）**：iOS Sheet/卡片底 `#1C1C1E/#2C2C2E`、dark gradient `#1E1E21→#121214`、chips/pill/focus ring 均 alpha 255（封面玻璃胶囊也 alpha 255）；禁止用 205/234/240 等半透明底承载文字。
-   - 拼完封面后成片时间 = 冻结时间 + 0.1s——**之后所有"成片时间"的核对都要 +0.1s**（门禁读的 XML 是加封面前的，所以门禁的素材-字幕映射按 XML 时间、与 mp4 差 0.1s 属正常）。
-   - 只编码 0.1s 封面 6 帧（60fps），`-c copy` 拼在正片前，`-itsoffset 0.1` 接原音频（bit 级一致）。
 4. 抽帧联络表看画面（不遮脸/不遮字幕/贴纸不崩）；人检打分；不合格回 §4/§6。
 5. 版本日志：`_work/versions.md` 记一行（版本/文件/指标/时间）；旧版备份 `_work/vN_final_<日期>.mp4`。
 
 ## 9. 发布
 
-用 `zzll-publish` skill：先 `precheck.py` 预检并把发布计划表给用户确认一次，再上传、填表、回查（各平台的坑见该 skill 的 `references/platforms.md`）。抖音 / B站 / 视频号 / 快手直接发布；**小红书只存草稿**；标题话题按 `$W/publish/publish_meta.json`（模板在 `~/.agents/skills/zzll-publish/assets/`）；发完把记录追加到 `wiki/07-多平台发布手册.md` 第九节。
+用 `zzll-publish` skill：先 `precheck.py` 预检并把发布计划表给用户确认一次（计划表会列出每个平台对应的封面文件），再上传、填表、回查（各平台的坑见该 skill 的 `references/platforms.md`）。**上传时按平台选择对应封面尺寸**：抖音 3:4+4:3、B站 4:3+16:9、视频号/快手/小红书 3:4，不再用首帧或片头封面。抖音 / B站 / 视频号 / 快手直接发布；**小红书只存草稿**；标题话题按 `$W/publish/publish_meta.json`（模板在 `~/.agents/skills/zzll-publish/assets/`）；发完把记录追加到 `wiki/07-多平台发布手册.md` 第九节。
 
 ## 10. 复盘回流
 
@@ -182,7 +183,7 @@ python3 $S/pre_export_gate.py <导出文件.mp4> --xml <applied_draft.xml> --spe
 §0 向用户确认剪辑路径（A 剪映 MCP / B 程序化渲染 / C 其他工具）
 → §1 转写定稿(语速口径) → §2 EDL + 第一轮主轨 → 冻结时间轴 → §3 验收标准
 → §4 剪辑表(剪映原生 或 路径B程序化；≤12s必变化) → §5 素材(真实声音库·真实界面录屏 B-roll) → §6 按表执行
-→ §7 pre_export_gate (FAIL不导) → §8 导出·audio_master·cover_prepend·门禁复跑·抽帧人检
+→ §7 pre_export_gate (FAIL不导) → §8 导出·audio_master·门禁复跑·多尺寸封面(3:4/4:3/16:9)·抽帧人检
 → §9 按07手册发5平台(小红书存草稿) → §10 复盘回流
 ```
 
@@ -210,7 +211,7 @@ python3 $S/pre_export_gate.py <导出文件.mp4> --xml <applied_draft.xml> --spe
 | `scripts/selftest.py` | 无外部素材自检（语速判别/冻结表/EDL/gate 触发/ffmpeg 可用性） |
 | `scripts/pre_export_gate.py` | 导前自动门禁（A–E 五家族，任一 FAIL 退出码 1） |
 | `scripts/audio_master.py` | 音频 loudnorm 两遍 mastering，视频流 copy |
-| `scripts/cover_prepend.py` | 0.1s 封面 `-c copy` 拼接，不重压正片 |
+| `scripts/cover_prepend.py` | **旧流程兼容**：0.1s 封面 `-c copy` 拼接；2026-12-28 起默认不再使用（成片开头不拼封面） |
 | `scripts/mcp_client.py` | 剪映 MCP stdio 客户端（NODE_BIN/JIANYING_MCP_BIN 自动发现） |
 | `scripts/poll_task.py` | 轮询 get_task 到终态（`--workdir` 存 poll_state/poll_log） |
 | `scripts/ffmpeg_util.py` | ffmpeg/ffprobe 路径发现（FFMPEG/FFPROBE 环境变量 → PATH → WorkBuddy 自带） |
@@ -218,7 +219,7 @@ python3 $S/pre_export_gate.py <导出文件.mp4> --xml <applied_draft.xml> --spe
 | `references/jianying-mcp.md` | 剪映 MCP 调用细节、payload 形状、踩坑 |
 | `references/jianying-capabilities.md` | **剪映能力地图**：剪映能做什么/XML 证据/剪辑表剪映字段/素材生态优先级（写表前必读） |
 | `references/non-jianying-path.md` | **路径 B 程序化渲染 / 路径 C 其他工具**：非剪映剪辑的可复用流程、脚本入口与约束 |
-| `references/cover-safe-area.md` | 封面顶部安全区 + 居中版式（3:4/9:16 坐标）+ Apple 封面复用 `make_cover_apple.py`；无账号名/无免责 |
+| `references/cover-safe-area.md` | **多尺寸封面规范（v1.4）**：平台尺寸矩阵 3:4/4:3/16:9、各比例版式与安全区、文件名与上传映射；无账号名/无免责；不再片头拼封面 |
 | `references/ui-style-system.md` | **统一 UI 风格系统 v5.5（苹果/iOS 定稿）**：tokens、五层布局坐标、五平台安全区、PiP、常驻 Sheet 无闪黑、5 类 Apple 系统音 31 事件映射、BGM 参数、封面、门禁、复盘要点 |
 | `references/sound-library.md` | **真实声音库目录 + 苹果/iOS 音效分层定稿**：Mixkit 库分类/授权、5 个 Apple 系统音峰值/偏移、BGM −13.5dB/duck −3、长气口校准 |
 | `references/talk-edit-standards.md` | **口播剪辑标准要点 + 两轮实测结论 + 踩坑**：变化三级、字幕时机、音效对齐、闪避参数、成片实测门禁 |

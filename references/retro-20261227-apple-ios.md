@@ -1,6 +1,7 @@
 # 复盘：《细说AI剪辑》苹果/iOS 风 v5.5（2026-12-27）
 
 > 本文件是 `SKILL.md` v1.3 与 `ui-style-system.md` v5.5 的依据。项目：`~/项目/zzll/细说ai剪辑/`；最终成片：`成片/12月26日口播-细说AI剪辑-苹果风-v5.mp4`。
+> **历史说明**：v5.5 成片 204.20s 含 0.1s 片头封面；**2026-12-28 起新规：成片开头不再拼封面，改为按平台生成 3:4/4:3/16:9 多尺寸封面并在发布时按平台上传**（见 `cover-safe-area.md` v1.4）。
 
 ## 1. 最终结果（验收数字，量成片）
 
@@ -55,4 +56,4 @@
 - [ ] `build_plan_apple.py`：iOS Large Title + A-roll 下移 190；Chapter（无「第 0x 部分」）+ Focus（常驻 Sheet、行滑动、push）+ 连续 PiP + 自适应 Bento + 数据砖；5 类系统音按层/子类 + 峰值偏移。
 - [ ] `apply_pause_cuts.py` 剪 >0.5s 静音/段首口误；ASR 复核；重跑 plan/mix/render。
 - [ ] BGM 按有效时长选曲、offset 10s、rel −13.5/duck −3；剪后重算气口落差 ≥8dB。
-- [ ] 渲染 → audio_master（−16 LUFS/TP≤−1）→ 居中封面 `make_cover_apple.py` → `cover_prepend.py` → `gate_apple.py 成片` → `qa_apple.py` 抽帧 → 用户确认 → 发布（zzll-publish）。
+- [ ] 渲染 → audio_master（−16 LUFS/TP≤−1）→ `gate_apple.py 成片` → `qa_apple.py` 抽帧 → 多尺寸封面 `make_cover_apple.py`（3:4/4:3/16:9，不拼片头）→ 用户确认 → 发布（zzll-publish，按平台选对应尺寸封面）。

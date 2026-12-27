@@ -19,7 +19,7 @@
 | `build_audio.py` | 按 timeline 从源视频裁出 `voice_cut`（`src_audio.wav`） |
 | `build_mix_apple.py` | 人声 + BGM（Rest Now，offset 10s，rel −13.5dB，duck −3dB，fade 1.5/3.0）+ 31 个 Apple 系统音 → `mix.wav`（分段/增益/峰值可复算） |
 | `render_apple.py` | float32 逐帧合成：L0 iOS header + A-roll 下移 190 + 字幕 (480,1472) 62px≤840；L1 章节（模糊 A-roll + 大字 + PiP，无「第 0x 部分」）；L2 Focus（模糊背景 + 常驻 Sheet + 配置行蓝色高亮滑动 + 配置→成本整页 push + 连续 PiP）；L3 自适应 Bento 卡；L4 数据砖；输出无封面正片 `pre_master_*.mp4` |
-| `make_cover_apple.py` | Apple/iOS 3:4 + 9:16 居中封面（无账号名/免责），`封面/cover_apple_1080x1440.png/.jpg`、`cover_apple_1080x1920.png` |
+| `make_cover_apple.py` | **v1.4 多尺寸封面**：按平台独立排版 3:4 `cover_1080x1440.png`、4:3 `cover_1440x1080.png`、16:9 `cover_1920x1080.png`（另存 jpg；无账号名/免责）；成片不再拼片头封面 |
 | `make_safe_mockups.py` + `safe_mockups/` | 五平台平台 UI 纯色占位 mockup（头像/点赞收藏/底部文案区），验证安全区；`安全区布局方案.md` 记录坐标来源 |
 | `gate_apple.py` | 程序化门禁 A–E + 段首残留 + 音效 8 子层一致性/峰值对齐 + 贴图禁忌文字 + 画面变化间隔；`qa_apple.py` 抽帧联络表 |
 | `设计系统_苹果风.md` | 设计系统完整说明（tokens/分层/动画/坐标/音效） |
@@ -36,7 +36,7 @@
    - 代码贴图一律不透明底（alpha 255），无 emoji 贴纸、无闪白/震动、无账号名/免责。
 5. **构建 plan**：`build_assets_apple.py` → `build_plan_apple.py`；改时间/尺寸后重跑并核对 `plan.json` 坐标（卡片 y=1380−h；PiP (620,1040) 280×360 crop [140,100,940,1167]）。
 6. **长气口/口误补剪**：`apply_pause_cuts.py` 统一切 + warp；剪后对 `voice_cut` 做 ASR 复核（用户点名「消耗占比到月额度的」1.30s 停顿、全片 11 处静音）并复跑 `build_plan_apple`/`build_mix_apple`/`render_apple`。
-7. **混音与渲染**：`build_audio.py` → `build_mix_apple.py` → `render_apple.py` → `audio_master.py`（−16 LUFS/TP≤−1）→ `cover_prepend.py`（0.1s 封面，`-c copy`；成片时间=正片+0.1s）→ `gate_apple.py <成片>` → `qa_apple.py` 抽帧。
+7. **混音与渲染**：`build_audio.py` → `build_mix_apple.py` → `render_apple.py` → `audio_master.py`（−16 LUFS/TP≤−1）→ `gate_apple.py <成片>` → `qa_apple.py` 抽帧。**不再 `cover_prepend.py`、不再给成片加 0.1s 封面/不再 +0.1s**；另跑 `make_cover_apple.py` 生成 3:4/4:3/16:9 三张平台封面。
 8. **验收**：必须量成片，不量计划表；v5.5 基线：0 FAIL / 1 WARN（包络跳变 24.7%）、−16.5 LUFS / TP −2.3 / 0 削波、气口落差 8.7dB、语速 4.73 字/秒、20s 窗口 PASS（5.68/3.96）、段首残留 0.40s PASS、音效 31 事件 8 子层一致。
 
 ## 动画/过渡/安全区要点（多次用户反馈沉淀）
@@ -45,7 +45,7 @@
 - **同层一致**：L1 章节和 L2 Focus 同构（模糊背景+PiP）；Bento 同层统一动画 easeOutQuint 上滑 22px+scale .98→1+fade 0.38s；尺寸按内容自适应（230–360），底边固定 y=1400，宽 840。
 - **A-roll PiP 完整脸**：裁源 [140,100,940,1167]；不要只看静帧，逐帧/多时间点看。
 - **字幕**：中心 (480,1472)、62px、行宽 ≤840、关键词青；`subs.json` 输出时间直接用；无账号名/免责。
-- **封面**：内容整体居中 + 顶部安全（3:4 text top≈273；9:16≈407），平台遮挡更严整组下移；无账号名/免责；不透明胶囊。
+- **封面（v1.4）**：不拼片头；3:4 `cover_1080x1440`（抖音竖/视频号/快手/小红书）、4:3 `cover_1440x1080`（抖音横/B站首页）、16:9 `cover_1920x1080`（B站空间）分别独立排版；无账号名/免责；不透明胶囊；上传时按平台选对应尺寸。
 
 ## 路径 C（其他工具/技术）
 
