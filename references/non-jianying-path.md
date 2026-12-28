@@ -18,7 +18,7 @@
 | `apply_pause_cuts.py` | **输出时间轴统一切长气口/口误**：按 20ms 包络静音区间切帧 → 更新 timeline 段、warp subs/plan 全部时间与 SFX start、重算时长。v5 剪 11 处 −143 帧/−4.767s（208.80→204.033s） |
 | `build_audio.py` | 按 timeline 从源视频裁出 `voice_cut`（`src_audio.wav`） |
 | `build_mix_apple.py` | 人声 + BGM（Rest Now，offset 10s，rel −13.5dB，duck −3dB，fade 1.5/3.0）+ 31 个 Apple 系统音 → `mix.wav`（分段/增益/峰值可复算） |
-| `render_apple.py` | float32 逐帧合成：L0 iOS header + A-roll 下移 190 + 字幕 (500,1472) 62px≤780；L3 卡片挡脸时把 A-roll 缩成 PiP 上/下移；L1 章节（模糊 A-roll + 大字 + PiP，无「第 0x 部分」）；L2 Focus（模糊背景 + 常驻 Sheet + 配置行蓝色高亮滑动 + 配置→成本整页 push + 连续 PiP）；L3 自适应 Bento 卡；L4 数据砖；输出无封面正片 `pre_master_*.mp4` |
+| `render_apple.py` | float32 逐帧合成：L0 iOS header + A-roll 下移 190 + 字幕 (500,1472) 62px≤780；L3 全屏 A-roll + 底部卡（不缩 PiP）；L1 章节（模糊 A-roll + 大字 + PiP，无「第 0x 部分」）；L2 Focus（模糊背景 + 常驻 Sheet + 配置行蓝色高亮滑动 + 配置→成本整页 push + 连续 PiP）；L3 自适应 Bento 卡；L4 数据砖；输出无封面正片 `pre_master_*.mp4` |
 | `make_cover_apple.py` | **v1.4 多尺寸封面**：按平台独立排版 3:4 `cover_1080x1440.png`、4:3 `cover_1440x1080.png`、16:9 `cover_1920x1080.png`（另存 jpg；无账号名/免责）；成片不再拼片头封面 |
 | `make_safe_mockups.py` + `safe_mockups/` | 五平台平台 UI 纯色占位 mockup（头像/点赞收藏/底部文案区），验证安全区；`安全区布局方案.md` 记录坐标来源 |
 | `gate_apple.py` | 程序化门禁 A–E + 段首残留 + 音效 8 子层一致性/峰值对齐 + 贴图禁忌文字 + 画面变化间隔；`qa_apple.py` 抽帧联络表 |
@@ -42,7 +42,7 @@
 ## 动画/过渡/安全区要点（多次用户反馈沉淀）
 
 - **不闪黑**：状态切换不要整图 alpha 到 0；配置面板用常驻 Sheet + 蓝色选中行滑动（0.42s smoothstep）；配置→成本整页上移 push（0.42s 两页同时滑）；飞书→夸克旧页保持不透明 + 新页重叠淡入。
-- **同层一致**：L1 章节和 L2 Focus 同构（模糊背景+PiP）；Bento 同层统一动画 easeOutQuint 上滑 22px+scale .98→1+fade 0.38s；尺寸按内容自适应（230–360），底边固定 y=1400，宽 800（x=100–900）。
+- **同层一致**：L1 章节和 L2 Focus 同构（模糊背景+PiP）；Bento 全屏 A-roll + 底部卡（不缩 A-roll），尺寸按内容自适应（230–370），底边固定 y=1400，宽 800（x=100–900）；配色用 Apple 系统色板（蓝/青/靛蓝/紫/粉/橙/黄/绿/薄荷/红）做光晕、色条、icon 砖、tiles、开关、进度环、引用气泡、渐变 CTA；入场动画 rise/pop/slide/zoom 按卡型分配。
 - **A-roll PiP 完整脸**：裁源 [140,100,940,1167]；不要只看静帧，逐帧/多时间点看。
 - **字幕**：中心 (500,1472)、62px、行宽 ≤780、关键词青；`subs.json` 输出时间直接用；无账号名/免责。
 - **封面（v1.4）**：不拼片头；3:4 `cover_1080x1440`（抖音竖/视频号/快手/小红书）、4:3 `cover_1440x1080`（抖音横/B站首页）、16:9 `cover_1920x1080`（B站空间）分别独立排版；无账号名/免责；不透明胶囊；上传时按平台选对应尺寸。
