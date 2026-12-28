@@ -18,7 +18,7 @@
 | `apply_pause_cuts.py` | **输出时间轴统一切长气口/口误**：按 20ms 包络静音区间切帧 → 更新 timeline 段、warp subs/plan 全部时间与 SFX start、重算时长。v5 剪 11 处 −143 帧/−4.767s（208.80→204.033s） |
 | `build_audio.py` | 按 timeline 从源视频裁出 `voice_cut`（`src_audio.wav`） |
 | `build_mix_apple.py` | 人声 + BGM（Rest Now，offset 10s，rel −13.5dB，duck −3dB，fade 1.5/3.0）+ 31 个 Apple 系统音 → `mix.wav`（分段/增益/峰值可复算） |
-| `render_apple.py` | float32 逐帧合成：L0 iOS header + A-roll 下移 190 + 字幕 (500,1472) 62px≤780；L3 全屏 A-roll + 底部卡（不缩 PiP）；L1 章节（模糊 A-roll + 大字 + PiP，无「第 0x 部分」）；L2 Focus（模糊背景 + 常驻 Sheet + 配置行蓝色高亮滑动 + 配置→成本整页 push + 连续 PiP）；L3 自适应 Bento 卡；L4 数据砖；输出无封面正片 `pre_master_*.mp4` |
+| `render_apple.py` | float32 逐帧合成：L0 iOS header + A-roll 上移 70（aroll_y=-70，底部 70px 渐变过渡）+ 字幕 (500,1472) 62px≤780；L3 全屏 A-roll + 底部卡（不缩 PiP）；L1 章节（模糊 A-roll + 大字 + PiP，无「第 0x 部分」）；L2 Focus（模糊背景 + 常驻 Sheet + 配置行蓝色高亮滑动 + 配置→成本整页 push + 连续 PiP）；L3 自适应 Bento 卡；L4 数据砖；输出无封面正片 `pre_master_*.mp4` |
 | `make_cover_apple.py` | **v1.4 多尺寸封面**：按平台独立排版 3:4 `cover_1080x1440.png`、4:3 `cover_1440x1080.png`、16:9 `cover_1920x1080.png`（另存 jpg；无账号名/免责）；成片不再拼片头封面 |
 | `make_safe_mockups.py` + `safe_mockups/` | 五平台平台 UI 纯色占位 mockup（头像/点赞收藏/底部文案区），验证安全区；`安全区布局方案.md` 记录坐标来源 |
 | `gate_apple.py` | 程序化门禁 A–E + 段首残留 + 音效 8 子层一致性/峰值对齐 + 贴图禁忌文字 + 画面变化间隔；`qa_apple.py` 抽帧联络表 |
