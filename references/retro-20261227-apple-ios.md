@@ -1,7 +1,7 @@
 # 复盘：《细说AI剪辑》苹果/iOS 风 v5.5（2026-12-27）
 
 > 本文件是 `SKILL.md` v1.3 与 `ui-style-system.md` v5.5 的依据。项目：`~/项目/zzll/细说ai剪辑/`；最终成片：`成片/12月26日口播-细说AI剪辑-苹果风-v5.mp4`。
-> **历史说明**：v5.5 成片 204.20s 含 0.1s 片头封面；**2026-12-28 起新规：成片开头不再拼封面，改为按平台生成 3:4/4:3/16:9 多尺寸封面并在发布时按平台上传**（见 `cover-safe-area.md` v1.4）。
+> **历史说明**：v5.5 成片 204.20s 含 0.1s 片头封面；**2026-12-28 起新规：成片开头不再拼封面，改为按平台生成 3:4/4:3/16:9 多尺寸封面并在发布时按平台上传**（见 `cover-safe-area.md` v1.4）。同日视频号反馈后，内容列改为 **x=100–900**（字幕中心 500、行宽≤780、Sheet/Bento 宽 800），B-roll 挡脸时 A-roll 缩小上/下移，详见 `ui-style-system.md` v5.6。
 
 ## 1. 最终结果（验收数字，量成片）
 
@@ -51,7 +51,7 @@
 
 - [ ] 路径已问用户并写入 `project_state.json`；素材来源/授权清楚（BGM Mixkit，Apple 系统音本机，旧 MG SFX 不用）。
 - [ ] 转写 → 定稿 → EDL → 时间轴 → subs（输出时间）→ 语速体检（含 20s 残窗修正）。
-- [ ] 复制 `_work_apple/` 模板；先做 safe mockup 给用户确认（安全区 x60–900 / y160–1520）。
+- [ ] 复制 `_work_apple/` 模板；先做 safe mockup 给用户确认（安全区 x=100–900 / y=160–1520，左侧 100px 呼吸区；B-roll 不挡脸）。
 - [ ] `build_assets_apple.py`：真实界面截图（仅 App 标题、无「真实界面」）、不透明底、无账号名/emoji；御三家仅标题+放大 GPT/Claude/Gemini 图标。
 - [ ] `build_plan_apple.py`：iOS Large Title + A-roll 下移 190；Chapter（无「第 0x 部分」）+ Focus（常驻 Sheet、行滑动、push）+ 连续 PiP + 自适应 Bento + 数据砖；5 类系统音按层/子类 + 峰值偏移。
 - [ ] `apply_pause_cuts.py` 剪 >0.5s 静音/段首口误；ASR 复核；重跑 plan/mix/render。
