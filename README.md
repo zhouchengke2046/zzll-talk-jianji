@@ -1,8 +1,8 @@
 # zzll-talk-jianji
 
-口播视频剪辑工作流 skill（v1.3）· **talk video editing agent skill**
+口播视频剪辑工作流 skill（v1.7）· **talk video editing agent skill**
 
-一个可被 AI agent 直接加载的口播剪辑 skill：从口播原片和文案出发，完成转写定稿 → EDL 粗剪 → 冻结时间轴 → 分层视觉/声音 → 渲染 → 门禁验收 → 多尺寸封面 → 发布。成片开头不再拼封面；按平台生成 3:4/4:3/16:9 封面，发布时选对应尺寸。内置苹果/iOS 风 UI 设计系统（v5.7 定稿）、五平台安全区、真实声音素材库规则、长停顿气口剪除、成片门禁与复盘踩坑。
+一个可被 AI agent 直接加载的口播剪辑 skill：从口播原片和文案出发，完成转写定稿 → EDL 粗剪 → 冻结时间轴 → 分层视觉/声音 → 渲染 → 门禁验收 → 多尺寸封面 → 发布。成片开头不再拼封面；按平台生成 3:4/4:3/16:9 封面，发布时选对应尺寸。内置苹果/iOS 风 UI 设计系统（v5.8 定稿）、五平台安全区、真实声音素材库规则、长停顿气口剪除、成片门禁与复盘踩坑。
 
 ## 安装
 
@@ -24,7 +24,7 @@ git clone https://github.com/zhouchengke2046/zzll-talk-jianji.git ~/.agents/skil
 ## 核心内容
 
 - `SKILL.md`：完整工作流（先确认剪辑路径 → 转写定稿 → EDL → 时间轴 → 剪辑单 → 执行 → 门禁 → 导出/响度 → 多尺寸封面 → 发布 → 复盘）
-- `references/ui-style-system.md`：苹果/iOS 风统一设计系统 v5.7（tokens、扩展 Apple 色板/元素/动画库、x=100–900 内容列、Bento 不缩 A-roll、Focus PiP、常驻 Sheet/无闪黑过渡、5 类 Apple 系统音 31 事件、BGM 参数、封面、门禁）
+- `references/ui-style-system.md`：苹果/iOS 风统一设计系统 v5.8（tokens、扩展 Apple 色板/元素/动画库、x=100–900 内容列、Bento 不缩 A-roll、Focus PiP、常驻 Sheet/无闪黑过渡、5 类 Apple 系统音 31 事件、BGM 参数、封面、门禁）
 - `references/cover-safe-area.md`：多尺寸封面规范（3:4 1080×1440 / 4:3 1440×1080 / 16:9 1920×1080，按平台选择；不拼片头）
 - `references/sound-library.md`：真实声音素材库与 Apple 系统音分层定稿
 - `references/non-jianying-path.md`：路径 B 程序化渲染模板（`_work_apple`）与路径 C
@@ -33,11 +33,12 @@ git clone https://github.com/zhouchengke2046/zzll-talk-jianji.git ~/.agents/skil
 - `scripts/`：转写、语速体检、EDL、冻结时间轴、门禁、响度、剪映 MCP 客户端等（`cover_prepend.py` 仅旧流程兼容）
 - `assets/edit_spec_template.json`：剪辑单 / 素材表 / gate 阈值模板
 
-## 关键标准（v1.3）
+## 关键标准（v1.7）
 
 - **先问剪辑路径**：剪映 MCP / 程序化渲染 / 其他工具，用户确认后才开始剪。
 - **不锁时长，锁语速**；门禁量成片，不量计划表。
 - **五平台安全区**：`x 100–900 / y 160–1520`（左侧 100px 呼吸区）。
+- **最新视觉反馈（2026-12-28）**：A-roll 上移 70px+底部渐变；顶部 scrim 400px 更淡、Header 上移不盖头顶；Bento 卡半透明（alpha≈175）+ 自适应高度 210–420（自动裁底部留白）；B-roll 逐句对齐字幕；结尾口号卡默认不做。
 - **苹果/iOS 风**：iOS Large Title + A-roll 下移 190px；Focus Sheet（宽 800、x=100–900、顶 300）+ PiP 280×360@(620,1040)；Bento 宽 800、自适应高 230–370、底 1400（全屏 A-roll + 底部卡，不缩 A-roll）；字幕 62px @ (500,1472)、行宽≤780；Apple 系统色板 + 彩色元素 + rise/pop/slide/zoom 动画；状态切换不闪黑（常驻 Sheet + 行滑动 / 整页 push）。
 - **声音**：真实现成素材；普通成片音效默认 0–3 个，苹果/iOS 分层 UI 用 5 类 Apple 系统音按层绑定（31 事件）；BGM `Rest Now` offset 10s、rel −13.5dB、duck −3dB、气口落差 ≥8dB。
 - **清理**：长停顿气口 >0.5s 剪掉并 warp 全时间轴；段首口误用包络/ASR 复核。
